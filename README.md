@@ -4,7 +4,7 @@
 
 Applies to individual gifts only. Rules are considered in this priority order:
 
-1. **Special event identifiers:** Serving up Hope (`Serv`) or Ardent Mills packages, or appeal identifiers ending in `GS` or `GOLF`, go to **Main**.
+1. **Special event identifiers:** The Ardent Mills package, or appeal identifiers ending in `GS` or `GOLF`, go to **Main**.
 2. **Wyoming Gives:** Appeal identifiers ending in `WYOG` go to **Wyoming**.
 3. **Gift notes:** A gift currently assigned to Main moves to **Western Slope** when its reference mentions `wslope` or `western slope`, or to **Wyoming** when it mentions `wyoming` or `wyo`.
 4. **Western Slope force-in list:** A constituent on this list has a proposed branch of **Western Slope**.
