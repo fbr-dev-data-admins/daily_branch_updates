@@ -69,6 +69,8 @@ MOUNTAIN_CITY_EXCLUDED_CONSTITUENT_CODES = [
     "association",
     "foundation",
     "government",
+    "food rescue partner",
+    "estate",
 ]
 
 
