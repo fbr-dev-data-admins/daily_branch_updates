@@ -31,7 +31,9 @@ QUERY_COLUMNS = [
     "Gift Date Added",
     "Gift Added By",
     "Constituent ID",
+    "Constituent Code",
     "Name",
+    "Preferred City",
     "Preferred State",
     "Preferred ZIP",
     "Monthly Donor Region",
@@ -45,6 +47,28 @@ WSLOPE_REGION_ZIP_PREFIXES = [
     "80461", "80463", "80467", "80469", "80477", "80478", "80479",
     "80483", "80487", "80488", "80497", "80498",
     "81220", "81251", "81325",
+]
+
+MOUNTAIN_CITY_ZIP_COMBOS = {
+    ("edwards", "81632"),
+    ("vail", "81657"),
+    ("vail", "81658"),
+    ("blue river", "80424"),
+    ("breckenridge", "80424"),
+    ("dillon", "80435"),
+    ("keystone", "80435"),
+    ("montezuma", "80435"),
+    ("frisco", "80443"),
+    ("silverthorne", "80497"),
+    ("heeney", "80498"),
+}
+MOUNTAIN_CITY_EXCLUDED_CONSTITUENT_CODES = [
+    "corporation",
+    "corporate foundation",
+    "organization",
+    "association",
+    "foundation",
+    "government",
 ]
 
 
@@ -78,6 +102,15 @@ def clean_string(value) -> str:
 def zip_matches_wslope(zip_val: str) -> bool:
     zip_val = clean_string(zip_val)
     return any(zip_val.startswith(prefix) for prefix in WSLOPE_REGION_ZIP_PREFIXES)
+
+
+def matches_mountain_city_exception(row: pd.Series) -> bool:
+    constituent_code = clean_string(row["Constituent Code"]).casefold()
+    if constituent_code in MOUNTAIN_CITY_EXCLUDED_CONSTITUENT_CODES:
+        return False
+    city = clean_string(row["Preferred City"]).casefold()
+    zip_prefix = clean_string(row["Preferred ZIP"])[:5]
+    return (city, zip_prefix) in MOUNTAIN_CITY_ZIP_COMBOS
 
 
 def get_re_client() -> RESkyAPI:
@@ -282,7 +315,11 @@ def evaluate_rules(
 
     # 6. Regional ZIP/state and Monthly Donor Region share a priority tier.
     regional = []
-    if branch == "Main" and zip_matches_wslope(row["Preferred ZIP"]):
+    if (
+        branch == "Main"
+        and zip_matches_wslope(row["Preferred ZIP"])
+        and not matches_mountain_city_exception(row)
+    ):
         regional.append(("ZIP/State Update", "WSlope"))
     if branch == "Main" and state == "Wyoming":
         regional.append(("ZIP/State Update", "Wyoming"))
