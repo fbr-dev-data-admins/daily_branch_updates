@@ -2,7 +2,7 @@
 
 ## Branch assignment logic
 
-Applies to individual gifts only. Rules are considered in this priority order:
+Rules are considered in this priority order:
 
 1. **Special event identifiers:** The Ardent Mills package, or appeal identifiers ending in `GS` or `GOLF`, go to **Main**.
 2. **Wyoming Gives:** Appeal identifiers ending in `WYOG` go to **Wyoming**.
